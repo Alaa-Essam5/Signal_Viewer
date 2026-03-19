@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧬 Signal Viewer Hub - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1 class="glitch" data-text="Signal Analysis Hub">Signal Analysis Hub</h1>
+            <p class="subtitle">Multi-Channel | Multi-Domain | Real-Time Processing</p>
+        </div>
+
+        <!-- System Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-dot green"></span>
+                <span>Backend Connected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-dot green"></span>
+                <span>AI Models Ready</span>
+            </div>
+            <div class="status-item">
+                <span class="status-dot yellow"></span>
+                <span>6 Modules Active</span>
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid">
+            <!-- Medical Card -->
+            <div class="card medical" onclick="window.location.href='medical_choice.html'">
+                <div class="card-icon">🧬</div>
+                <h2>Bio-Medical Signals</h2>
+                <p>ECG / EEG Multi-Channel Viewer with AI-Powered Diagnosis</p>
+                <div class="card-features">
+                    <span>XOR Graph</span>
+                    <span>Recurrence Plot</span>
+                    <span>Polar View</span>
+                    <span>AI Diagnosis</span>
+                </div>
+                <div class="card-footer">
+                    <span class="badge">ECG (6 types)</span>
+                    <span class="badge">EEG (4 types)</span>
+                </div>
+            </div>
+
+            <!-- Acoustic Card -->
+            <div class="card acoustic" onclick="window.location.href='acoustic.html'">
+                <div class="card-icon">🎵</div>
+                <h2>Acoustic Analysis</h2>
+                <p>Doppler Effect Simulation & Unmanned Vehicle Detection</p>
+                <div class="card-features">
+                    <span>Doppler Gen</span>
+                    <span>Velocity Estimator</span>
+                    <span>Drone ID</span>
+                </div>
+                <div class="card-footer">
+                    <span class="badge">Real-time</span>
+                </div>
+            </div>
+
+            <!-- Finance Card -->
+            <div class="card finance" onclick="window.location.href='finance.html'">
+                <div class="card-icon">📈</div>
+                <h2>Market Pulse</h2>
+                <p>Stocks | Currencies | Minerals - Prediction & Visualization</p>
+                <div class="card-features">
+                    <span>Live Data</span>
+                    <span>Price Prediction</span>
+                    <span>Technical Analysis</span>
+                </div>
+                <div class="card-footer">
+                    <span class="badge">Yahoo Finance</span>
+                </div>
+            </div>
+
+            <!-- Microbiome Card -->
+            <div class="card microbiome" onclick="window.location.href='microbiome.html'">
+                <div class="card-icon">🦠</div>
+                <h2>Microbiome Profiler</h2>
+                <p>iHMP / iPOP Dataset Analysis & Patient Profiling</p>
+                <div class="card-features">
+                    <span>Bacterial Abundance</span>
+                    <span>Disease Correlation</span>
+                    <span>Risk Factors</span>
+                </div>
+                <div class="card-footer">
+                    <span class="badge">iHMP</span>
+                    <span class="badge">iPOP</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-section">
+            <h3>System Capabilities</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">12+</div>
+                    <div class="stat-label">File Formats</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Viewer Types</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">6+4</div>
+                    <div class="stat-label">Abnormalities</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">Real-time</div>
+                    <div class="stat-label">Processing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Signal Viewer Hub | Complete Multi-Domain Analysis Platform</p>
+            <p class="small">Supports: EDF, BDF, MAT, CSV, WFDB, WAV, and more</p>
+        </div>
+    </div>
+
+    <script>
+        // Check backend connection
+        fetch('http://127.0.0.1:5000/api/health')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    document.querySelector('.status-dot.green').style.background = '#00ff00';
+                }
+            })
+            .catch(err => {
+                document.querySelector('.status-dot.green').style.background = '#ff0000';
+            });
+    </script>
+</body>
+</html>
